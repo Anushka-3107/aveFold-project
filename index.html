@@ -1,0 +1,653 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f3f5fa"><meta name="description" content="Meet Anushka, a software engineer focused on building thoughtful, useful software."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235145cd'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-size='36' font-weight='700' fill='white'%3EA%3C/text%3E%3C/svg%3E"><title>Anushka | Software Engineer</title>
+<style>
+:root {
+  color-scheme:light;
+  --page:#f3f5fa;
+  --card:#fff;
+  --text:#172033;
+  --muted:#526078;
+  --accent:#5145cd;
+  --soft:#eeecff;
+  --border:#dce2ec;
+  --shadow:0 20px 55px rgb(35 45 75 / 12%);
+  --glow1:rgb(133 120 255 / 23%);
+  --glow2:rgb(88 191 220 / 20%);
+  --focus:#1769d2
+}
+:root[data-theme=dark] {
+  color-scheme:dark;
+  --page:#111522;
+  --card:#1b2232;
+  --text:#f2f5fb;
+  --muted:#b7c1d3;
+  --accent:#b6adff;
+  --soft:#302d53;
+  --border:#3b4559;
+  --shadow:0 20px 55px rgb(0 0 0 / 35%);
+  --glow1:rgb(105 88 255 / 26%);
+  --glow2:rgb(36 153 190 / 21%);
+  --focus:#9bc7ff
+}
+* {
+  box-sizing:border-box
+}
+body {
+  min-height:100dvh;
+  margin:0;
+  padding:24px 16px;
+  display:grid;
+  place-items:center;
+  position:relative;
+  isolation:isolate;
+  overflow-x:hidden;
+  background:var(--page);
+  color:var(--text);
+  font:1rem/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  transition:background-color .25s,color .25s
+}
+body:before {
+  content:"";
+  position:fixed;
+  z-index:-1;
+  inset:-20%;
+  pointer-events:none;
+  background:radial-gradient(ellipse at 48% 48%,var(--glow1),transparent 42%),radial-gradient(ellipse at 60% 42%,var(--glow2),transparent 48%);
+  filter:blur(32px);
+  animation:glow 14s ease-in-out infinite alternate
+}
+button,a {
+  font:inherit
+}
+:focus-visible {
+  outline:3px solid var(--focus);
+  outline-offset:3px
+}
+.profile-column,.details-column { display:contents; }
+.card {
+  width:min(100%,460px);
+  padding:28px 24px;
+  border:1px solid var(--border);
+  border-radius:24px;
+  background:var(--card);
+  box-shadow:var(--shadow);
+  animation:rise .7s both;
+  transition:background-color .25s,border-color .25s,box-shadow .25s
+}
+.toolbar {
+  display:flex;
+  justify-content:flex-end;
+  margin-bottom:18px
+}
+.theme,.copy {
+  min-height:44px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--card);
+  color:var(--text);
+  cursor:pointer;
+  transition:background-color .2s,transform .2s
+}
+.theme {
+  padding:8px 13px;
+  display:flex;
+  align-items:center;
+  gap:8px
+}
+.theme:hover,.copy:hover {
+  background:var(--soft)
+}
+.theme:active,.copy:active {
+  transform:translateY(1px)
+}
+.theme svg {
+  width:18px;
+  height:18px;
+  flex:none;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round
+}
+.sun-core,.sun-rays,.moon-shape {
+  transform-box:fill-box;
+  transform-origin:center;
+  transition:opacity .3s ease,transform .4s cubic-bezier(.2,.7,.2,1)
+}
+.sun-core {
+  opacity:0;
+  transform:scale(.5)
+}
+.sun-rays {
+  opacity:0;
+  transform:rotate(40deg) scale(.5)
+}
+.moon-shape {
+  fill:currentColor;
+  stroke:none;
+  opacity:1;
+  transform:rotate(0) scale(1)
+}
+[data-theme=dark] .sun-core,[data-theme=dark] .sun-rays {
+  opacity:1;
+  transform:scale(1) rotate(0)
+}
+[data-theme=dark] .moon-shape {
+  opacity:0;
+  transform:rotate(-40deg) scale(.5)
+}
+.theme:hover svg {
+  filter:drop-shadow(0 1px 3px color-mix(in srgb,var(--accent) 40%,transparent))
+}
+.intro {
+  text-align:center
+}
+.avatar {
+  width:96px;
+  height:96px;
+  margin:0 auto 17px;
+  display:grid;
+  place-items:center;
+  border:4px solid transparent;
+  border-radius:50%;
+  background:linear-gradient(135deg,#7569e8,#3987c8) padding-box,linear-gradient(135deg,#a89fff,#65d7df,#7462df) border-box;
+  color:#fff;
+  font-size:2rem;
+  font-weight:750;
+  transition:transform .3s,box-shadow .3s
+}
+.avatar:hover {
+  transform:translateY(-4px) scale(1.04);
+  box-shadow:0 10px 24px rgb(81 69 205 / 25%)
+}
+h1 {
+  margin:0;
+  font-size:clamp(1.8rem,7vw,2.2rem);
+  line-height:1.2;
+  letter-spacing:-.035em
+}
+.role {
+  margin:7px 0 0;
+  color:var(--accent);
+  font-weight:650
+}
+.bio {
+  max-width:38ch;
+  margin:18px auto 0;
+  color:var(--muted)
+}
+.skills {
+  margin-top:25px
+}
+.label {
+  margin:0 0 10px;
+  color:var(--muted);
+  font-size:.78rem;
+  font-weight:750;
+  letter-spacing:.1em;
+  text-align:center;
+  text-transform:uppercase
+}
+.chips {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:9px
+}
+.chip {
+  padding:6px 12px;
+  border-radius:999px;
+  background:var(--soft);
+  font-size:.9rem;
+  font-weight:600;
+  animation:rise .5s both
+}
+.chip:nth-child(1) {
+  animation-delay:.18s
+}
+.chip:nth-child(2) {
+  animation-delay:.28s
+}
+.chip:nth-child(3) {
+  animation-delay:.38s
+}
+.highlights {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+  margin-top:24px
+}
+.stat {
+  min-width:0;
+  padding:10px 4px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:var(--soft);
+  text-align:center
+}
+.stat strong {
+  display:block;
+  color:var(--accent);
+  font-size:.95rem;
+  line-height:1.35
+}
+.stat span {
+  display:block;
+  color:var(--muted);
+  font-size:.75rem;
+  line-height:1.35
+}
+.availability {
+  margin-top:18px;
+  padding:16px;
+  border:1px solid var(--border);
+  border-radius:16px;
+  background:var(--soft);
+}
+.availability-head { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.availability-title { margin:0; color:var(--muted); font-size:.78rem; font-weight:750; letter-spacing:.1em; text-transform:uppercase; }
+.availability-badge { display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border:1px solid var(--border); border-radius:999px; background:var(--card); font-size:.82rem; font-weight:700; white-space:nowrap; }
+.availability-dot { width:8px; height:8px; flex:none; border-radius:50%; background:#7c8799; }
+.availability-badge.is-available .availability-dot { background:#16834a; box-shadow:0 0 0 3px rgb(22 131 74 / 15%); animation:availability-pulse 1.8s ease-out infinite; }
+.availability-details { display:grid; gap:5px; margin-top:12px; color:var(--muted); font-size:.85rem; }
+.availability-details p { margin:0; overflow-wrap:anywhere; }
+.availability-details strong { color:var(--text); font-weight:650; }
+@keyframes availability-pulse { 50% { box-shadow:0 0 0 6px rgb(22 131 74 / 0%); } }
+.contact {
+  margin-top:27px;
+  padding-top:22px;
+  border-top:1px solid var(--border)
+}
+.email-row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px
+}
+.email {
+  min-width:0;
+  overflow-wrap:anywhere;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 14px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--soft);
+  color:var(--text);
+  font-size:.92rem;
+  font-weight:600;
+  text-decoration:none;
+  transition:border-color .2s,background-color .2s
+}
+.email:before {
+  content:"";
+  width:8px;
+  height:8px;
+  flex:none;
+  border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)
+}
+.email:hover {
+  border-color:var(--accent)
+}
+.copy {
+  flex:none;
+  padding:8px 12px;
+  color:var(--accent);
+  font-size:.9rem;
+  font-weight:650
+}
+.status {
+  min-height:1.4em;
+  margin:5px 0 0;
+  color:var(--accent);
+  font-size:.85rem;
+  text-align:right
+}
+.links {
+  display:flex;
+  justify-content:center;
+  gap:16px;
+  margin-top:14px
+}
+.links a {
+  width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  border:1px solid var(--border);
+  border-radius:50%;
+  background:var(--card);
+  color:var(--accent);
+  transition:transform .2s,background-color .2s
+}
+.links a:hover {
+  transform:translateY(-2px);
+  background:var(--soft)
+}
+.links svg {
+  width:19px;
+  height:19px;
+  fill:currentColor
+}
+@keyframes rise {
+  from {
+  opacity:0;
+  transform:translateY(14px)
+}
+to {
+  opacity:1;
+  transform:translateY(0)
+}
+
+}
+@keyframes glow {
+  to {
+  transform:translate3d(2%,1%,0) scale(1.06)
+}
+
+}
+@media(min-width:480px) {
+  body {
+  padding:40px 24px
+}
+.profile-column,.details-column { display:contents; }
+.card {
+  padding:32px
+}
+
+}
+@media(min-width:900px) {
+  body { padding:24px; }
+  .profile-column,.details-column { display:contents; }
+.card {
+    position:relative;
+    display:grid;
+    grid-template-columns:minmax(0, 1fr) minmax(0, 1fr);
+    column-gap:36px;
+    align-items:center;
+    width:min(100%, 860px);
+    padding:76px 40px 34px;
+  }
+  .toolbar { position:absolute; top:22px; right:24px; margin:0; }
+  .profile-column,.details-column {
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+    gap:20px;
+  }
+  .profile-column { align-items:center; text-align:center; }
+  .details-column { align-items:stretch; padding-top:20px; }
+  .intro,.skills,.highlights,.availability,.contact {
+    width:100%;
+    margin:0;
+  }
+  .avatar { width:82px; height:82px; margin-bottom:12px; font-size:1.8rem; }
+  .bio { margin-top:12px; }
+  .label { text-align:center; margin-bottom:12px; }
+  .chips { justify-content:center; gap:10px; }
+  .highlights { padding:0; margin-top:20px; }
+  .stat { padding:9px 6px; }
+  .availability { padding:14px 16px; }
+  .availability-head { justify-content:space-between; flex-wrap:nowrap; }
+  .availability-details { gap:4px; margin-top:9px; font-size:.8rem; }
+  .contact { padding-top:14px; }
+  .email { padding:8px 10px; font-size:.86rem; }
+  .status { text-align:left; }
+  .links { justify-content:flex-start; margin-top:4px; }
+}
+@media(max-width:360px) {
+  .profile-column,.details-column { display:contents; }
+.card {
+  padding:24px 18px
+}
+.email-row {
+  align-items:flex-start;
+  flex-direction:column
+}
+.status {
+  text-align:left
+}
+
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {
+  animation:none!important;
+  transition:none!important;
+  scroll-behavior:auto!important
+}
+
+}
+
+
+/* Command palette */
+.palette-backdrop { position:fixed; inset:0; z-index:20; display:grid; place-items:center; padding:16px; background:rgb(15 20 35 / 42%); backdrop-filter:blur(8px); }
+.palette-backdrop[hidden] { display:none; }
+.palette { width:min(100%,520px); max-height:min( min(620px, calc(100dvh - 32px)), 100%); overflow:auto; border:1px solid var(--border); border-radius:20px; background:var(--card); color:var(--text); box-shadow:var(--shadow); animation:palette-in .16s ease-out both; }
+.palette-header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:18px 20px 12px; }
+.palette-title { margin:0; font-size:1rem; }
+.palette-close { min-width:40px; min-height:40px; border:1px solid var(--border); border-radius:10px; background:var(--card); color:var(--text); cursor:pointer; }
+.palette-search { width:calc(100% - 32px); min-height:48px; margin:0 16px 12px; padding:10px 13px; border:1px solid var(--border); border-radius:12px; background:var(--page); color:var(--text); font:inherit; }
+.palette-list { display:grid; gap:4px; padding:0 10px 12px; }
+.palette-item { width:100%; min-height:44px; padding:10px 12px; border:0; border-radius:10px; background:transparent; color:var(--text); text-align:left; font:inherit; cursor:pointer; }
+.palette-item[aria-selected="true"],.palette-item:hover { background:var(--soft); }
+.palette-empty { margin:0; padding:14px 12px 20px; color:var(--muted); text-align:center; }
+.palette-hint { min-height:40px; padding:7px 10px; border:1px solid var(--border); border-radius:10px; background:var(--card); color:var(--muted); font-size:.78rem; cursor:pointer; }
+.toolbar { align-items:center; gap:8px; }
+@keyframes palette-in { from { opacity:0; transform:translateY(8px) scale(.98); } to { opacity:1; transform:translateY(0) scale(1); } }
+@media(prefers-reduced-motion:reduce) { .palette { animation:none; } }
+::view-transition-old(root),::view-transition-new(root) { animation:none; mix-blend-mode:normal; }
+@media(prefers-reduced-motion:reduce) { ::view-transition-old(root),::view-transition-new(root) { animation:none; } }
+</style></head><body>
+<main class="card" aria-labelledby="name"><div class="toolbar"><button class="palette-hint" id="palette-open" type="button" aria-label="Open command palette (Control K or Command K)">Press Ctrl+K</button><button class="theme" id="theme-toggle" type="button" aria-label="Switch to dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sun-core" cx="12" cy="12" r="4"/><g class="sun-rays"><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></g><path class="moon-shape" d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/></svg><span class="theme-label">Dark mode</span></button></div>
+<div class="profile-column">
+<section class="intro" aria-label="Profile"><div class="avatar" role="img" aria-label="Anushka's initial">A</div><h1 id="name">Anushka</h1><p class="role">Software Engineer</p><p class="bio">I enjoy turning thoughtful ideas into useful software. I’m always learning, building, and finding better ways to solve problems.</p></section>
+<section class="skills" aria-labelledby="skills"><h2 class="label" id="skills">Technical skills</h2><div class="chips"><span class="chip">TypeScript</span><span class="chip">React</span><span class="chip">Node.js</span></div></section>
+</div><div class="details-column">
+<section class="highlights" aria-label="Highlights"><div class="stat"><strong>2+ years</strong><span>experience</span></div><div class="stat"><strong>10+ projects</strong><span>built</span></div><div class="stat"><strong>Open</strong><span>to work</span></div></section>
+<section class="availability" aria-label="Availability"><div class="availability-head"><h2 class="availability-title">Availability</h2><span class="availability-badge" id="availability-badge" aria-live="polite"><span class="availability-dot" aria-hidden="true"></span><span id="availability-status">Checking…</span></span></div><div class="availability-details"><p id="ist-time"></p><p id="availability-next"></p><p id="visitor-time"></p></div></section>
+<section class="contact" aria-label="Contact and social links"><div class="email-row"><a class="email" id="email-address" href="mailto:anushka@example.com">anushka@example.com</a><button class="copy" id="copy-email" type="button" aria-label="Copy email address">Copy email</button></div><p class="status" id="copy-status" role="status" aria-live="polite"></p><nav class="links" aria-label="Social links"><a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 .1.33 1.98 2.76 1.52.1-.73.39-1.23.7-1.51-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.69.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.28-5.14 5.56.4.35.75 1.03.75 2.08v3.08c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z"/></svg></a><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.7H4.98V9.2h2.95v9.5ZM6.46 7.9a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42Zm12.26 10.8h-2.94v-4.62c0-1.1-.02-2.52-1.54-2.52-1.54 0-1.78 1.2-1.78 2.44v4.7H9.52V9.2h2.82v1.3h.04c.39-.75 1.35-1.54 2.78-1.54 2.98 0 3.56 1.96 3.56 4.51v5.23Z"/></svg></a></nav></section></div></main>
+<div class="palette-backdrop" id="palette-backdrop" hidden>
+  <section class="palette" role="dialog" aria-modal="true" aria-labelledby="palette-title" aria-describedby="palette-search-hint">
+    <div class="palette-header"><h2 class="palette-title" id="palette-title">Quick actions</h2><button class="palette-close" id="palette-close" type="button" aria-label="Close command palette">Esc</button></div>
+    <p id="palette-search-hint" hidden>Type to filter actions. Use arrow keys to navigate and Enter to run an action.</p>
+    <input class="palette-search" id="palette-search" type="search" placeholder="Search actions…" autocomplete="off" aria-label="Search actions" aria-controls="palette-list" aria-activedescendant="">
+    <div class="palette-list" id="palette-list" role="listbox" aria-label="Actions"></div>
+  </section>
+</div><script>
+const root=document.documentElement,themeButton=document.getElementById('theme-toggle'),copyButton=document.getElementById('copy-email'),status=document.getElementById('copy-status');let messageTimer,savedTheme=null;
+try{savedTheme=localStorage.getItem('profile-theme')}catch(_){}const initialTheme=savedTheme==='light'||savedTheme==='dark'?savedTheme:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+function setTheme(theme){root.dataset.theme=theme;const dark=theme==='dark';themeButton.querySelector('.theme-label').textContent=dark?'Light mode':'Dark mode';themeButton.querySelector('.sun-core').setAttribute('aria-hidden',dark?'false':'true');themeButton.querySelector('.sun-rays').setAttribute('aria-hidden',dark?'false':'true');themeButton.querySelector('.moon-shape').setAttribute('aria-hidden',dark?'true':'false');themeButton.setAttribute('aria-label',`Switch to ${dark?'light':'dark'} mode`);document.querySelector('meta[name="theme-color"]').content=dark?'#111522':'#f3f5fa'}setTheme(initialTheme);
+let requestedTheme = initialTheme;
+function changeTheme(nextTheme) {
+  requestedTheme = nextTheme;
+  const applyTheme = () => {
+    setTheme(nextTheme);
+    try { localStorage.setItem('profile-theme', nextTheme); } catch (_) { /* Storage may be disabled. */ }
+  };
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!document.startViewTransition || reduceMotion) {
+    applyTheme();
+    return;
+  }
+  const rect = themeButton.getBoundingClientRect();
+  const centerX = rect.left + rect.width / 2;
+  const centerY = rect.top + rect.height / 2;
+  const radius = Math.max(
+    Math.hypot(centerX, centerY),
+    Math.hypot(window.innerWidth - centerX, centerY),
+    Math.hypot(centerX, window.innerHeight - centerY),
+    Math.hypot(window.innerWidth - centerX, window.innerHeight - centerY)
+  );
+  const transition = document.startViewTransition(applyTheme);
+  transition.ready.then(() => {
+    document.documentElement.animate(
+      { clipPath: [`circle(0px at ${centerX}px ${centerY}px)`, `circle(${radius}px at ${centerX}px ${centerY}px)`] },
+      { duration: 600, easing: 'ease-in-out', pseudoElement: '::view-transition-new(root)' }
+    );
+  }).catch(() => { /* A rapid new transition can cancel this animation. */ });
+}
+function toggleTheme() {
+  changeTheme(requestedTheme === 'dark' ? 'light' : 'dark');
+}
+themeButton.addEventListener('click', toggleTheme);
+async function copyText(text){if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return}const field=document.createElement('textarea');field.value=text;field.setAttribute('readonly','');field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();const copied=document.execCommand('copy');field.remove();if(!copied)throw Error('Copy unavailable')}
+copyButton.addEventListener('click',async()=>{try{await copyText(document.getElementById('email-address').textContent.trim());status.textContent='Copied!'}catch(_){status.textContent='Unable to copy. Please select the email.'}clearTimeout(messageTimer);messageTimer=setTimeout(()=>status.textContent='',2000)});
+function getAvailability(date) {
+  const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(date).reduce((result, part) => { result[part.type] = part.value; return result; }, {});
+  const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const day = weekdays.indexOf(parts.weekday);
+  const minutes = Number(parts.hour) * 60 + Number(parts.minute);
+  const available = day >= 1 && day <= 5 && minutes >= 600 && minutes < 1140;
+  let daysUntilOpen = day === 0 ? 1 : day === 6 ? 2 : minutes >= 1140 ? (day === 5 ? 3 : 1) : 0;
+  const nextDay = weekdays[(day + daysUntilOpen) % 7];
+  const nextDayName = new Intl.DateTimeFormat('en-US', { weekday: 'long' }).format(new Date(Date.UTC(2024, 0, 7 + weekdays.indexOf(nextDay))));
+  return { available, nextDay: nextDayName };
+}
+
+const availabilityBadge = document.getElementById('availability-badge');
+const availabilityStatus = document.getElementById('availability-status');
+const istTime = document.getElementById('ist-time');
+const availabilityNext = document.getElementById('availability-next');
+const visitorTime = document.getElementById('visitor-time');
+const istFormatter = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true });
+const visitorZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+const showVisitorTime = !["Asia/Kolkata", "Asia/Calcutta"].includes(visitorZone);
+const visitorFormatter = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit', hour12: true });
+function updateAvailability() {
+  const now = new Date();
+  const state = getAvailability(now);
+  availabilityBadge.classList.toggle('is-available', state.available);
+  availabilityStatus.textContent = state.available ? 'Available now' : 'Offline';
+  istTime.textContent = `Anushka’s time: ${istFormatter.format(now)} IST`;
+  availabilityNext.textContent = state.available ? 'Weekdays, 10:00 AM–7:00 PM IST' : `Back ${state.nextDay} at 10:00 AM IST`;
+  visitorTime.textContent = `Your time: ${visitorFormatter.format(now)} (${visitorZone})`;
+  visitorTime.hidden = !showVisitorTime;
+}
+updateAvailability();
+window.setInterval(updateAvailability, 60_000);
+
+// Command palette actions call the existing controls for theme and copying.
+const paletteBackdrop = document.getElementById('palette-backdrop');
+const paletteSearch = document.getElementById('palette-search');
+const paletteList = document.getElementById('palette-list');
+const paletteOpenButton = document.getElementById('palette-open');
+const paletteCloseButton = document.getElementById('palette-close');
+const paletteActions = [
+  { id: 'theme', label: 'Toggle theme' },
+  { id: 'copy', label: 'Copy email' },
+  { id: 'github', label: 'Open GitHub' },
+  { id: 'linkedin', label: 'Open LinkedIn' },
+  { id: 'email', label: 'Send email' }
+];
+let palettePreviousFocus = null;
+let paletteItems = [];
+let paletteIndex = 0;
+
+function renderPalette() {
+  const query = paletteSearch.value.trim().toLowerCase();
+  const filtered = paletteActions.filter(action => action.label.toLowerCase().includes(query));
+  paletteList.replaceChildren();
+  paletteItems = [];
+  if (!filtered.length) {
+    const empty = document.createElement('p');
+    empty.className = 'palette-empty';
+    empty.textContent = 'No results';
+    paletteList.append(empty);
+    paletteSearch.setAttribute('aria-activedescendant', '');
+    return;
+  }
+  paletteIndex = Math.min(paletteIndex, filtered.length - 1);
+  filtered.forEach((action, index) => {
+    const item = document.createElement('div');
+    item.className = 'palette-item';
+    item.id = `palette-option-${action.id}`;
+    item.role = 'option';
+    item.tabIndex = -1;
+    item.textContent = action.label;
+    item.setAttribute('aria-selected', String(index === paletteIndex));
+    item.addEventListener('click', () => runPaletteAction(action.id));
+    paletteList.append(item);
+    paletteItems.push(item);
+  });
+  paletteSearch.setAttribute('aria-activedescendant', paletteItems[paletteIndex].id);
+}
+
+function openPalette() {
+  if (!paletteBackdrop.hidden) return;
+  palettePreviousFocus = document.activeElement;
+  paletteBackdrop.hidden = false;
+  paletteSearch.value = '';
+  paletteIndex = 0;
+  renderPalette();
+  paletteSearch.focus();
+}
+
+function closePalette() {
+  if (paletteBackdrop.hidden) return;
+  paletteBackdrop.hidden = true;
+  if (palettePreviousFocus && typeof palettePreviousFocus.focus === 'function') palettePreviousFocus.focus();
+}
+
+function runPaletteAction(actionId) {
+  if (actionId === 'theme') toggleTheme();
+  if (actionId === 'copy') copyButton.click();
+  if (actionId === 'github') window.open('https://github.com/', '_blank', 'noopener,noreferrer');
+  if (actionId === 'linkedin') window.open('https://www.linkedin.com/', '_blank', 'noopener,noreferrer');
+  if (actionId === 'email') window.location.href = document.getElementById('email-address').href;
+  closePalette();
+}
+
+paletteOpenButton.addEventListener('click', openPalette);
+paletteCloseButton.addEventListener('click', closePalette);
+paletteSearch.addEventListener('input', () => { paletteIndex = 0; renderPalette(); });
+paletteBackdrop.addEventListener('click', event => { if (event.target === paletteBackdrop) closePalette(); });
+document.addEventListener('keydown', event => {
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+    event.preventDefault();
+    openPalette();
+    return;
+  }
+  if (paletteBackdrop.hidden) return;
+  if (event.key === 'Escape') { event.preventDefault(); closePalette(); }
+  if (event.key === 'ArrowDown' && paletteItems.length) {
+    event.preventDefault();
+    paletteIndex = (paletteIndex + 1) % paletteItems.length;
+    renderPalette();
+  }
+  if (event.key === 'ArrowUp' && paletteItems.length) {
+    event.preventDefault();
+    paletteIndex = (paletteIndex - 1 + paletteItems.length) % paletteItems.length;
+    renderPalette();
+  }
+  if (event.key === 'Enter' && paletteItems.length) {
+    event.preventDefault();
+    runPaletteAction(paletteActions.find(action => `palette-option-${action.id}` === paletteSearch.getAttribute('aria-activedescendant')).id);
+  }
+  if (event.key === 'Tab') {
+    const focusable = [paletteSearch, paletteCloseButton];
+    const current = focusable.indexOf(document.activeElement);
+    if (event.shiftKey && current <= 0) { event.preventDefault(); paletteCloseButton.focus(); }
+    else if (!event.shiftKey && current === focusable.length - 1) { event.preventDefault(); paletteSearch.focus(); }
+  }
+});
+</script></body></html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
